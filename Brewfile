@@ -8,10 +8,12 @@ brew "mise"
 brew "antidote"
 brew "worktrunk"
 brew "starship"
+brew "neovim"
 brew "yt-dlp"
 
 cask "rectangle"
 cask "ghostty"
+cask "codex"
 
 # brew "mas"
 # cask "1password-cli"
