@@ -34,13 +34,10 @@ alias ll='ls -lh'
 alias la='ls -lah'
 
 export SCREENDIR=~/.screen
-export HISTFILE=~/.histfile
-export HISTSIZE=1000
-export SAVEHIST=1000
 export VIRTUAL_ENV_DISABLE_PROMPT=true
 
-# worktrunk (wt) shell integration
+# worktrunk (wt) shell integration (zsh only)
 # https://github.com/max-sixty/worktrunk
-if command -v wt >/dev/null 2>&1; then
+if [ -n "$ZSH_VERSION" ] && command -v wt >/dev/null 2>&1; then
     eval "$(command wt config shell init zsh)"
 fi
