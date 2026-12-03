@@ -2,7 +2,20 @@
 
 # Environment variables
 export PNPM_HOME="$HOME/Library/pnpm"
-export PATH=$PATH:/usr/local/bin:~/bin:~/.bin:/opt/homebrew/bin:/usr/local/go/bin/:~/.cargo/bin:$PNPM_HOME:~/.local/bin:~/go/bin
+# PATH precedence (highest first): mise (added later by `mise activate`),
+# user bins, Homebrew, system. Build lowest priority first, prepending each.
+if [ -x /opt/homebrew/bin/brew ]; then
+    eval "$(/opt/homebrew/bin/brew shellenv)"
+fi
+for _d in "$PNPM_HOME" ~/go/bin ~/.cargo/bin ~/.local/bin ~/.bin; do
+    [ -d "$_d" ] || continue
+    case ":$PATH:" in
+        *":$_d:"*) ;;
+        *) PATH="$_d:$PATH" ;;
+    esac
+done
+unset _d
+export PATH
 
 export PYTHONSTARTUP=~/.pythonrc
 
