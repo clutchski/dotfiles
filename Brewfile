@@ -9,6 +9,7 @@ brew "antidote"
 brew "worktrunk"
 brew "starship"
 brew "neovim"
+brew "tree-sitter-cli"
 brew "yt-dlp"
 
 cask "rectangle"
